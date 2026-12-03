@@ -95,6 +95,9 @@ jobs:
               matches = [item for item in artifacts if item["name"] == "github-pages"]
               if len(matches) == 1:
                   print(f"Pages artifact registered: {matches[0]['id']}")
+                  # deploy-pages queries a separate artifact service, which can lag
+                  # behind the REST API immediately after a large upload.
+                  time.sleep(60)
                   break
               if len(matches) > 1:
                   raise RuntimeError("Multiple github-pages artifacts in this run")
